@@ -30,6 +30,52 @@
       display: none !important;
     }
 
+    /* Tên nhạc cụ 1 dòng trang trí phía trên */
+    #instrument-banner {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 26;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(38, 25, 16, 0.9), rgba(20, 14, 10, 0.92));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(214, 188, 155, 0.52);
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(250, 245, 240, 0.22);
+      pointer-events: none;
+      white-space: nowrap;
+      max-width: calc(100vw - 24px);
+    }
+
+    #instrument-banner .title-text {
+      font-size: clamp(14px, 3.8vw, 17px);
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #faf5f0 0%, #e6ccb2 55%, #b08968 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 1px 12px rgba(214, 188, 155, 0.22);
+    }
+
+    #instrument-banner .ornament {
+      width: 7px;
+      height: 7px;
+      transform: rotate(45deg);
+      background: linear-gradient(135deg, #f5ebe0, #b08968);
+      box-shadow: 0 0 8px rgba(214, 188, 155, 0.75);
+      flex-shrink: 0;
+    }
+
     /* Khung góc định vị tinh tế khi đang tìm ảnh mốc */
     #scan-reticle {
       position: fixed;
@@ -70,7 +116,7 @@
 
     #status-badge {
       position: fixed;
-      top: 16px;
+      top: 58px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 25;
@@ -82,9 +128,9 @@
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(214, 188, 155, 0.35);
       color: #f5ebe0;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
-      padding: 8px 16px;
+      padding: 6px 15px;
       border-radius: 999px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       pointer-events: none;
@@ -96,8 +142,8 @@
 
     #status-badge::before {
       content: "";
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: #d6bc9b;
       box-shadow: 0 0 8px rgba(214, 188, 155, 0.75);
@@ -204,6 +250,12 @@
   </style>
 </head>
 <body>
+
+  <div id="instrument-banner" aria-label="Nhạc cụ: Đàn tranh">
+    <span class="ornament" aria-hidden="true"></span>
+    <span class="title-text">ĐÀN TRANH</span>
+    <span class="ornament" aria-hidden="true"></span>
+  </div>
 
   <div id="status-badge">Đang tìm ảnh mốc...</div>
 
